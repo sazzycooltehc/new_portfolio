@@ -1,4 +1,4 @@
-# Deploy the built app
+# A descriptive name for your workflow
 name: Build and Deploy Static Site
 
 # Controls when the workflow will run
@@ -28,15 +28,8 @@ jobs:
       # For example, to set up Node.js, build your project, and upload the artifact
       #
       
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20' # Specify your Node.js version
-
-      - name: Install Dependencies
-        run: npm install
-
       - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
         with:
           name: portfolio-build
           path: dist/
