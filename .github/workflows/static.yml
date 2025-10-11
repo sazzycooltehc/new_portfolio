@@ -1,46 +1,18 @@
-# A descriptive name for your workflow
-name: Build and Deploy Static Site
-
-# Controls when the workflow will run
+name: Deploy Pre-Built Static Site
 on:
-  # Triggers the workflow on push events to the 'main' branch
   push:
     branches:
       - main
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
-  
-# Permissions for deployment
+
+# Permissions are required for the GITHUB_TOKEN to deploy to Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# A workflow run is made up of one or more jobs that run in parallel
 jobs:
-  # Defines a job with the ID 'build'
-  build:
-    # The type of virtual machine the job will run on
-    runs-on: ubuntu-latest
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
-    steps:
-      # Step 1: Checks out your repository code so the job can access it
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      #
-      # --- ADD YOUR STEPS HERE ---
-      # For example, to set up Node.js, build your project, and upload the artifact
-      #
-      
-      - name: Upload Build Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: portfolio-build
-          path: dist/
-
-  # Deployment job
+  # A single job to handle the entire deployment
   deploy:
     environment:
       name: github-pages
@@ -54,7 +26,7 @@ jobs:
 
       # Step 2: Upload the 'dist' folder as a Pages artifact
       - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
