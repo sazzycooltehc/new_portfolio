@@ -36,20 +36,25 @@ jobs:
 
   # Deployment job
   deploy:
-    # Requires the build job to finish successfully
-    needs: build
-    
-    # Grant permissions for the deployment job
-    permissions:
-      pages: write
-      id-token: write
-      
+    # Set up the environment for GitHub Pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-      
+    
     runs-on: ubuntu-latest
     steps:
+      # Step 1: Check out your repository code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Upload the pre-built folder for deployment
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Use the path to your pre-built folder
+          path: ./dist
+
+      # Step 3: Deploy the uploaded artifact to GitHub Pages
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
