@@ -42,25 +42,23 @@ jobs:
 
   # Deployment job
   deploy:
-    # Set up the environment for GitHub Pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     
     runs-on: ubuntu-latest
     steps:
-      # Step 1: Check out your repository code
+      # Step 1: Check out the repository's code, including your 'dist' folder
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # Step 2: Upload the pre-built folder for deployment
+      # Step 2: Upload the 'dist' folder as a Pages artifact
       - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
-          # Use the path to your pre-built folder
           path: ./dist
 
-      # Step 3: Deploy the uploaded artifact to GitHub Pages
+      # Step 3: Deploy the artifact to GitHub Pages
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
