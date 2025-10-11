@@ -3,12 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aravind Subramanian | Fullstack Web Developer</title>
-    <link rel="stylesheet" href="index.css">
+    <title>Aravind Subramanian | Dev Profile </title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/index.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@^0.7.0"
+        }
+      }
+    </script>
+  <script type="module" crossorigin src="/assets/index-D7KPOiiG.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DCfDbamv.css">
 </head>
 <body>
     <div id="app-container">
@@ -20,7 +27,7 @@
         <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor"><g><rect fill="none" height="24" width="24"/></g><g><path d="M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36c-0.98,1.37-2.58,2.26-4.4,2.26 c-2.98,0-5.4-2.42-5.4-5.4c0-1.82,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"/></g></svg>
     </button>
 
-    <div id="chat-widget">
+    <!-- <div id="chat-widget">
         <button id="chat-toggle" aria-label="Toggle chat assistant">
             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#FFFFFF"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V4c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg>
         </button>
@@ -42,16 +49,8 @@
                 </button>
             </form>
         </div>
-    </div>
+    </div> -->
 
-    <script type="importmap">
-      {
-        "imports": {
-          "@google/genai": "https://esm.sh/@google/genai@^0.7.0"
-        }
-      }
-    </script>
-    <script type="module" src="index.tsx"></script>
-<script type="module" src="/index.tsx"></script>
+
 </body>
 </html>
