@@ -36,12 +36,20 @@ jobs:
 
   # Deployment job
   deploy:
+    # Requires the build job to finish successfully
+    needs: build
+    
+    # Grant permissions for the deployment job
+    permissions:
+      pages: write
+      id-token: write
+      
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+      
     runs-on: ubuntu-latest
-    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v
