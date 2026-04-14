@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aravind Subramanian | Dev Profile </title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/index.css">
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- Portfolio content will be rendered here by index.tsx -->
+    </div>
+
+
+    <button id="theme-toggle" aria-label="Toggle light and dark theme">
+        <img class="sun-icon" src="./assets/sun-icon.svg" />
+        <img class="moon-icon" src="./assets/moon-icon.svg" />
+    </button>
+
+
+    <button id="scroll-to-top" aria-label="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M13 19V7.83l5.59 5.59L20 12l-8-8-8 8 1.41 1.41L11 7.83V19h2z" />
+        </svg>
+
+    </button>
+
+    <!-- <div id="chat-widget">
+        <button id="chat-toggle" aria-label="Toggle chat assistant">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#FFFFFF"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V4c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg>
+        </button>
+        <div id="chat-container" class="hidden">
+            <div id="chat-header">
+                <h3>AI Assistant</h3>
+                <button id="chat-close" aria-label="Close chat">&times;</button>
+            </div>
+            <div id="chat-messages">
+                <div class="message ai-message">
+                    <p>Hello! I'm Aravind's AI assistant. Feel free to ask me any questions about his resume, skills, or experience.</p>
+                </div>
+            </div>
+            <div id="chat-suggestions"></div>
+            <form id="chat-form">
+                <input type="text" id="chat-input" placeholder="e.g., What are his top skills?" autocomplete="off" required>
+                <button type="submit" aria-label="Send message">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#FFFFFF"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M3.4 20.4l17.45-7.48c.81-.35.81-1.49 0-1.84L3.4 3.6c-.66-.29-1.39.2-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg>
+                </button>
+            </form>
+        </div>
+    </div> -->
+
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@^0.7.0"
+        }
+      }
+    </script>
+    <script type="module" src="index.tsx"></script>
+    <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>
