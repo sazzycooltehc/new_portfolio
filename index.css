@@ -99,8 +99,14 @@ body {
 }
 
 body.light-theme {
-    background: var(--background-color);
-    animation: none;
+    background: linear-gradient(300deg, #fffaf6 10%, #fef4e4, #fde8d0, #ffd166 90%);
+    background-size: 400% 400%;
+    animation: animated-gradient-light 25s ease infinite;
+     color: var(--on-background-color);
+    font-family: var(--font-family);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 @keyframes animated-gradient {
@@ -109,6 +115,66 @@ body.light-theme {
     100% { background-position: 0% 50%; }
 }
 
+@keyframes animated-gradient-light {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    background:
+        radial-gradient(circle at left, rgba(0,212,255,0.4), transparent 60%),
+        radial-gradient(circle at right, rgba(0,212,255,0.4), transparent 60%);
+
+    animation: lightning 5s infinite;
+}
+
+@keyframes lightning {
+    0%, 90%, 100% { opacity: 0; }
+    92% { opacity: 1; }
+    94% { opacity: 0.3; }
+    96% { opacity: 1; }
+    98% { opacity: 0; }
+}
+
+body.light-theme::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+
+    background:
+        radial-gradient(circle at 10% 100%, rgba(255, 80, 0, 0.7), transparent 60%),
+        radial-gradient(circle at 90% 100%, rgba(255, 120, 0, 0.7), transparent 60%);
+
+    animation: flames 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes flames {
+    0% {
+        transform: translateY(20px) scale(1);
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-20px) scale(1.2);
+        opacity: 1;
+    }
+}
+body {
+    position: relative;
+    overflow-x: hidden;
+}
+body::before,
+body.light-theme::before {
+    filter: blur(20px);
+}
 
 #app-container {
     max-width: 900px;
