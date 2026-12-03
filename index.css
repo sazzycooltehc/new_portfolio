@@ -792,3 +792,28 @@ body.light-theme .moon-icon { display: none; }
         max-height: 75vh;
     }
 }
+
+/* Certification Link Style */
+.certification-link {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.6rem 1.2rem;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    text-align: center;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.certification-link:hover {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.certification-link:active {
+    transform: translateY(0);
+}
